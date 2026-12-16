@@ -1,0 +1,21 @@
+{
+    "original_records": 1067371,
+    "master_records": 1067371,
+    "duplicate_records": 34335,
+    "missing_customer_ids": 243007,
+    "missing_descriptions_before": 4382,
+    "descriptions_recovered": 4008,
+    "unresolved_descriptions": 374,
+    "cancelled_records": 19494,
+    "negative_quantity_records": 22950,
+    "zero_price_records": 6202,
+    "negative_price_records": 5,
+    "valid_sales_records": 1007913,
+    "customer_sales_records": 779425,
+    "return_or_cancellation_records": 22497,
+    "exception_records": 59458,
+    "gross_sales_revenue": 20476260.43,
+    "unique_valid_orders": 40077,
+    "unique_identified_customers": 5878,
+    "valid_sales_percentage": 94.43
+}

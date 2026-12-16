@@ -1,0 +1,100 @@
+     table_name     | ordinal_position |         column_name          |          data_type          
+--------------------+------------------+------------------------------+-----------------------------
+ fact_exceptions    |                1 | transaction_id               | bigint
+ fact_exceptions    |                2 | invoice                      | character varying
+ fact_exceptions    |                3 | stock_code                   | character varying
+ fact_exceptions    |                4 | description                  | text
+ fact_exceptions    |                5 | customer_id                  | bigint
+ fact_exceptions    |                6 | country                      | character varying
+ fact_exceptions    |                7 | invoice_date                 | timestamp without time zone
+ fact_exceptions    |                8 | quantity                     | integer
+ fact_exceptions    |                9 | unit_price                   | numeric
+ fact_exceptions    |               10 | line_amount                  | numeric
+ fact_exceptions    |               11 | is_duplicate                 | boolean
+ fact_exceptions    |               12 | is_cancelled                 | boolean
+ fact_exceptions    |               13 | is_negative_quantity         | boolean
+ fact_exceptions    |               14 | is_zero_quantity             | boolean
+ fact_exceptions    |               15 | is_zero_price                | boolean
+ fact_exceptions    |               16 | is_negative_price            | boolean
+ fact_exceptions    |               17 | is_customer_missing          | boolean
+ fact_exceptions    |               18 | is_invalid_date              | boolean
+ vw_executive_kpis  |                1 | transaction_lines            | bigint
+ vw_executive_kpis  |                2 | total_orders                 | bigint
+ vw_executive_kpis  |                3 | total_customers              | bigint
+ vw_executive_kpis  |                4 | total_stock_codes            | bigint
+ vw_executive_kpis  |                5 | total_countries              | bigint
+ vw_executive_kpis  |                6 | total_units                  | bigint
+ vw_executive_kpis  |                7 | gross_revenue                | numeric
+ vw_executive_kpis  |                8 | first_sales_date             | date
+ vw_executive_kpis  |                9 | last_sales_date              | date
+ vw_executive_kpis  |               10 | average_order_value          | numeric
+ vw_executive_kpis  |               11 | negative_lines               | bigint
+ vw_executive_kpis  |               12 | negative_units               | bigint
+ vw_executive_kpis  |               13 | negative_transaction_value   | numeric
+ vw_executive_kpis  |               14 | adjusted_revenue_estimate    | numeric
+ vw_executive_kpis  |               15 | negative_value_ratio_pct     | numeric
+ vw_monthly_returns |                1 | sales_month                  | date
+ vw_monthly_returns |                2 | gross_revenue                | numeric
+ vw_monthly_returns |                3 | return_cancellation_lines    | bigint
+ vw_monthly_returns |                4 | return_cancellation_invoices | bigint
+ vw_monthly_returns |                5 | cancellation_lines           | bigint
+ vw_monthly_returns |                6 | eligible_negative_lines      | bigint
+ vw_monthly_returns |                7 | negative_transaction_value   | numeric
+ vw_monthly_returns |                8 | adjusted_revenue_estimate    | numeric
+ vw_monthly_returns |                9 | negative_value_ratio_pct     | numeric
+ vw_monthly_returns |               10 | is_partial_month             | boolean
+ vw_order_anomalies |                1 | invoice                      | character varying
+ vw_order_anomalies |                2 | order_date                   | date
+ vw_order_anomalies |                3 | transaction_lines            | bigint
+ vw_order_anomalies |                4 | unique_products              | bigint
+ vw_order_anomalies |                5 | total_units                  | bigint
+ vw_order_anomalies |                6 | order_revenue                | numeric
+ vw_order_anomalies |                7 | q1                           | double precision
+ vw_order_anomalies |                8 | median                       | double precision
+ vw_order_anomalies |                9 | q3                           | double precision
+ vw_order_anomalies |               10 | iqr                          | double precision
+ vw_order_anomalies |               11 | upper_fence                  | double precision
+ vw_order_anomalies |               12 | extreme_upper_fence          | double precision
+ vw_order_anomalies |               13 | anomaly_status               | text
+(56 rows)
+
+     table_name     | total_records 
+--------------------+---------------
+ fact_exceptions    |         59458
+ vw_monthly_returns |            25
+ vw_order_anomalies |         40077
+ vw_executive_kpis  |             1
+(4 rows)
+
+ transaction_id | invoice | stock_code |          description          | customer_id |  country  |    invoice_date     | quantity | unit_price | line_amount | is_duplicate | is_cancelled | is_negative_quantity | is_zero_quantity | is_zero_price | is_negative_price | is_customer_missing | is_invalid_date 
+----------------+---------+------------+-------------------------------+-------------+-----------+---------------------+----------+------------+-------------+--------------+--------------+----------------------+------------------+---------------+-------------------+---------------------+-----------------
+            179 | C489449 | 22087      | PAPER BUNTING WHITE LACE      |       16321 | Australia | 2009-12-01 10:33:00 |      -12 |   2.950000 |      -35.40 | f            | t            | t                    | f                | f             | f                 | f                   | f
+            180 | C489449 | 85206A     | CREAM FELT EASTER EGG BASKET  |       16321 | Australia | 2009-12-01 10:33:00 |       -6 |   1.650000 |       -9.90 | f            | t            | t                    | f                | f             | f                 | f                   | f
+            181 | C489449 | 21895      | POTTING SHED SOW 'N' GROW SET |       16321 | Australia | 2009-12-01 10:33:00 |       -4 |   4.250000 |      -17.00 | f            | t            | t                    | f                | f             | f                 | f                   | f
+            182 | C489449 | 21896      | POTTING SHED TWINE            |       16321 | Australia | 2009-12-01 10:33:00 |       -6 |   2.100000 |      -12.60 | f            | t            | t                    | f                | f             | f                 | f                   | f
+            183 | C489449 | 22083      | PAPER CHAIN KIT RETRO SPOT    |       16321 | Australia | 2009-12-01 10:33:00 |      -12 |   2.950000 |      -35.40 | f            | t            | t                    | f                | f             | f                 | f                   | f
+(5 rows)
+
+ sales_month | gross_revenue | return_cancellation_lines | return_cancellation_invoices | cancellation_lines | eligible_negative_lines | negative_transaction_value | adjusted_revenue_estimate | negative_value_ratio_pct | is_partial_month 
+-------------+---------------+---------------------------+------------------------------+--------------------+-------------------------+----------------------------+---------------------------+--------------------------+------------------
+ 2010-07-01  |     648810.27 |                       822 |                          432 |                734 |                     734 |                   31444.79 |                 617365.48 |                     4.85 | f
+ 2011-07-01  |     718076.12 |                       801 |                          387 |                684 |                     684 |                   37919.13 |                 680156.99 |                     5.28 | f
+ 2011-12-01  |     637808.33 |                       389 |                          176 |                359 |                     359 |                  205089.27 |                 432719.06 |                    32.16 | t
+ 2010-02-01  |     551504.72 |                      1023 |                          688 |                575 |                     574 |                   20612.93 |                 530891.79 |                     3.74 | f
+ 2011-03-01  |     716215.26 |                       830 |                          452 |                696 |                     696 |                   34201.28 |                 682013.98 |                     4.78 | f
+(5 rows)
+
+ invoice | order_date | transaction_lines | unique_products | total_units | order_revenue |   q1   | median |  q3   |  iqr   |    upper_fence     | extreme_upper_fence |   anomaly_status   
+---------+------------+-------------------+-----------------+-------------+---------------+--------+--------+-------+--------+--------------------+---------------------+--------------------
+ 489434  | 2009-12-01 |                 8 |               8 |         166 |        505.30 | 149.75 | 302.22 | 493.4 | 343.65 | 1008.8749999999999 |             1524.35 | Normal
+ 489435  | 2009-12-01 |                 4 |               4 |          60 |        145.80 | 149.75 | 302.22 | 493.4 | 343.65 | 1008.8749999999999 |             1524.35 | Normal
+ 489436  | 2009-12-01 |                19 |              19 |         193 |        630.33 | 149.75 | 302.22 | 493.4 | 343.65 | 1008.8749999999999 |             1524.35 | Normal
+ 489437  | 2009-12-01 |                23 |              23 |         145 |        310.75 | 149.75 | 302.22 | 493.4 | 343.65 | 1008.8749999999999 |             1524.35 | Normal
+ 489438  | 2009-12-01 |                17 |              17 |         826 |       2286.24 | 149.75 | 302.22 | 493.4 | 343.65 | 1008.8749999999999 |             1524.35 | Extreme High Value
+(5 rows)
+
+ transaction_lines | total_orders | total_customers | total_stock_codes | total_countries | total_units | gross_revenue | first_sales_date | last_sales_date | average_order_value | negative_lines | negative_units | negative_transaction_value | adjusted_revenue_estimate | negative_value_ratio_pct 
+-------------------+--------------+-----------------+-------------------+-----------------+-------------+---------------+------------------+-----------------+---------------------+----------------+----------------+----------------------------+---------------------------+--------------------------
+           1007913 |        40077 |            5878 |              4745 |              43 |    11205148 |   20476260.43 | 2009-12-01       | 2011-12-09      |              510.92 |          19103 |         476820 |                 1462424.18 |               19013836.25 |                     7.14
+(1 row)
+

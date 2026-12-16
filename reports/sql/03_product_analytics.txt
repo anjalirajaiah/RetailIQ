@@ -1,0 +1,51 @@
+ revenue_rank | quantity_rank | stock_code |             description             | total_units | total_revenue | total_orders | identified_customers | weighted_average_price 
+--------------+---------------+------------+-------------------------------------+-------------+---------------+--------------+----------------------+------------------------
+            1 |            49 | 22423      | REGENCY CAKESTAND 3 TIER            |       26478 |     330590.32 |         3918 |                 1314 |                  12.49
+            2 |             4 | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER  |       94719 |     261168.73 |         5464 |                 1490 |                   2.76
+            3 |             2 | 85099B     | JUMBO BAG RED RETROSPOT             |       97176 |     182680.98 |         4013 |                  978 |                   1.88
+            4 |             6 | 23843      | PAPER CRAFT , LITTLE BIRDIE         |       80995 |     168469.60 |            1 |                    1 |                   2.08
+            5 |            41 | 47566      | PARTY BUNTING                       |       28200 |     148318.28 |         2674 |                  894 |                   5.26
+            6 |             7 | 84879      | ASSORTED COLOUR BIRD ORNAMENT       |       80082 |     129324.49 |         2807 |                 1010 |                   1.61
+            7 |            25 | 22086      | PAPER CHAIN KIT 50'S CHRISTMAS      |       35084 |     117760.29 |         2018 |                  896 |                   3.36
+            8 |             8 | 23166      | MEDIUM CERAMIC TOP STORAGE JAR      |       78033 |      81700.92 |          247 |                  138 |                   1.05
+            9 |           116 | 79321      | CHILLI LIGHTS                       |       15841 |      80540.88 |         1135 |                  304 |                   5.08
+           10 |             5 | 22197      | SMALL POPCORN HOLDER                |       88499 |      79520.20 |         2322 |                  601 |                   0.90
+           11 |            18 | 22386      | JUMBO BAG PINK POLKADOT             |       39437 |      76324.62 |         2245 |                  601 |                   1.94
+           12 |            32 | 84347      | ROTATING SILVER ANGELS T-LIGHT HLDR |       31409 |      71300.40 |          756 |                  300 |                   2.27
+           13 |            15 | 20725      | LUNCH BAG RED RETROSPOT             |       40317 |      71106.29 |         3056 |                  845 |                   1.76
+           14 |            22 | 85099F     | JUMBO BAG STRAWBERRY                |       37061 |      69002.13 |         1855 |                  549 |                   1.86
+           15 |           234 | 48138      | DOORMAT UNION FLAG                  |       10077 |      67010.31 |         1664 |                  678 |                   6.65
+           16 |            36 | 23084      | RABBIT NIGHT LIGHT                  |       30739 |      66870.03 |          994 |                  450 |                   2.18
+           17 |           247 | 20685      | DOORMAT RED RETROSPOT               |        9783 |      66417.47 |         1725 |                  626 |                   6.79
+           18 |            83 | 21137      | BLACK RECORD COVER FRAME            |       18739 |      65189.29 |          634 |                  198 |                   3.48
+           19 |           440 | 21843      | RED RETROSPOT CAKE STAND            |        6128 |      64918.30 |         1527 |                  599 |                  10.59
+           20 |            39 | 21931      | JUMBO STORAGE BAG SUKI              |       29182 |      61537.55 |         2329 |                  546 |                   2.11
+(20 rows)
+
+ abc_class | product_count | class_revenue | product_share_pct | revenue_share_pct 
+-----------+---------------+---------------+-------------------+-------------------
+ A         |          1030 |   15717260.39 |             21.80 |             80.01
+ B         |          1262 |    2944585.84 |             26.71 |             14.99
+ C         |          2433 |     982015.39 |             51.49 |              5.00
+(3 rows)
+
+ xyz_class | product_count | mean_monthly_units_per_product | average_cv | product_share_pct 
+-----------+---------------+--------------------------------+------------+-------------------
+ X         |           394 |                         366.10 |       0.39 |             10.61
+ Y         |          1103 |                         151.00 |       0.74 |             29.69
+ Z         |          2218 |                          60.35 |       1.80 |             59.70
+(3 rows)
+
+  activity_status   | product_count | average_inactive_days | historical_revenue | product_share_pct 
+--------------------+---------------+-----------------------+--------------------+-------------------
+ Active             |          2887 |                  3.73 |        17426993.16 |             61.10
+ Low Activity       |           272 |                 53.22 |          569690.44 |              5.76
+ Inactive           |           208 |                133.96 |          261008.94 |              4.40
+ Long-term Inactive |          1358 |                469.91 |         1386169.08 |             28.74
+(4 rows)
+
+ total_products | merchandise_revenue | top_10_revenue_share_pct | top_50_revenue_share_pct | top_100_revenue_share_pct | top_500_revenue_share_pct 
+----------------+---------------------+--------------------------+--------------------------+---------------------------+---------------------------
+           4725 |         19643861.62 |                     8.04 |                    19.51 |                     29.46 |                     63.26
+(1 row)
+

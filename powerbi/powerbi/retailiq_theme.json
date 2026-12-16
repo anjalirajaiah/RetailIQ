@@ -1,0 +1,47 @@
+
+{
+    "name": "RetailIQ Enterprise Analytics",
+    "dataColors": [
+        "#0D9488",
+        "#2563EB",
+        "#7C3AED",
+        "#0891B2",
+        "#16A34A",
+        "#F59E0B",
+        "#DC2626",
+        "#64748B",
+        "#EC4899",
+        "#6366F1"
+    ],
+    "background": "#F1F5F9",
+    "foreground": "#0F172A",
+    "tableAccent": "#0D9488",
+    "good": "#16A34A",
+    "neutral": "#F59E0B",
+    "bad": "#DC2626",
+    "maximum": "#0D9488",
+    "center": "#CBD5E1",
+    "minimum": "#E2E8F0",
+    "textClasses": {
+        "callout": {
+            "fontSize": 32,
+            "fontFace": "Segoe UI Semibold",
+            "color": "#0F172A"
+        },
+        "title": {
+            "fontSize": 14,
+            "fontFace": "Segoe UI Semibold",
+            "color": "#0F172A"
+        },
+        "header": {
+            "fontSize": 12,
+            "fontFace": "Segoe UI Semibold",
+            "color": "#334155"
+        },
+        "label": {
+            "fontSize": 11,
+            "fontFace": "Segoe UI",
+            "color": "#64748B"
+        }
+    }
+}

@@ -1,0 +1,3 @@
+cluster,customers,average_recency,median_recency,average_frequency,median_frequency,average_monetary,median_monetary,total_revenue,customer_share_pct,revenue_share_pct,ml_segment
+0,3546,301.0527,291.5,2.0948,2.0,611.5542,414.165,2168571.02,60.3266,12.4811,Low Engagement Customers
+1,2332,51.0463,24.0,12.6677,8.0,6520.6832,2852.505,15206233.23,39.6734,87.5189,High Value Engaged Customers

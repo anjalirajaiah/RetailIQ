@@ -1,0 +1,6 @@
+basket_type,total_orders,average_unique_products,minimum_products,maximum_products,order_share_pct
+Single Product,3208,1.0,1,1,8.12
+Small Basket,5625,3.41,2,5,14.23
+Medium Basket,5817,7.96,6,10,14.72
+Large Basket,10070,15.38,11,20,25.48
+Very Large Basket,14796,51.94,21,1106,37.44

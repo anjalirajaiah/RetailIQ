@@ -1,0 +1,51 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases
+*.sqlite3
+*.sqlite3-journal
+*.dump
+*.backup
+
+# Large datasets
+data/raw/
+data/processed/
+
+# Generated ML model artifacts
+models/*.pkl
+models/*.joblib
+models/*.pickle
+
+# Jupyter cache
+.ipynb_checkpoints/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+~$*
+
+# Django collected static files
+staticfiles/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Power BI backup files
+powerbi/*Backup*.pbix

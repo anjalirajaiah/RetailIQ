@@ -1,0 +1,59 @@
+BEGIN
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+COMMIT
+ schemaname |        viewname        
+------------+------------------------
+ public     | vw_country_performance
+ public     | vw_customer_rfm
+ public     | vw_customer_rfm_scores
+ public     | vw_customer_segments
+ public     | vw_daily_sales
+ public     | vw_executive_kpis
+ public     | vw_monthly_returns
+ public     | vw_monthly_sales
+ public     | vw_order_anomalies
+ public     | vw_product_performance
+ public     | vw_sales_detail
+(11 rows)
+
+       view_name        | row_count 
+------------------------+-----------
+ vw_sales_detail        |   1007913
+ vw_executive_kpis      |         1
+ vw_daily_sales         |       739
+ vw_monthly_sales       |        25
+ vw_product_performance |      4725
+ vw_country_performance |        43
+ vw_monthly_returns     |        25
+ vw_order_anomalies     |     40077
+(8 rows)
+
+ fact_sales_revenue | detail_view_revenue | daily_view_revenue | monthly_view_revenue | country_view_revenue | merchandise_revenue 
+--------------------+---------------------+--------------------+----------------------+----------------------+---------------------
+        20476260.43 |         20476260.43 |        20476260.43 |          20476260.43 |          20476260.43 |         19643861.62
+(1 row)
+
+ transaction_lines | total_orders | total_customers | total_stock_codes | total_countries | total_units | gross_revenue | first_sales_date | last_sales_date | average_order_value | negative_lines | negative_units | negative_transaction_value | adjusted_revenue_estimate | negative_value_ratio_pct 
+-------------------+--------------+-----------------+-------------------+-----------------+-------------+---------------+------------------+-----------------+---------------------+----------------+----------------+----------------------------+---------------------------+--------------------------
+           1007913 |        40077 |            5878 |              4745 |              43 |    11205148 |   20476260.43 | 2009-12-01       | 2011-12-09      |              510.92 |          19103 |         476820 |                 1462424.18 |               19013836.25 |                     7.14
+(1 row)
+
+   anomaly_status   | total_orders | total_revenue | average_order_revenue | order_share_pct 
+--------------------+--------------+---------------+-----------------------+-----------------
+ Extreme High Value |         1977 |    7420508.05 |               3753.42 |            4.93
+ High Value Outlier |         1568 |    1924092.71 |               1227.10 |            3.91
+ Normal             |        36532 |   11131659.67 |                304.71 |           91.15
+(3 rows)
+
+ executive_negative_value | monthly_negative_value | executive_adjusted_revenue | monthly_adjusted_revenue 
+--------------------------+------------------------+----------------------------+--------------------------
+               1462424.18 |             1462424.18 |                19013836.25 |              19013836.25
+(1 row)
+

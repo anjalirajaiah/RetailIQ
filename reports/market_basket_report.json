@@ -1,0 +1,22 @@
+{
+    "total_baskets": 39516,
+    "total_basket_items": 992053,
+    "total_products": 4725,
+    "frequent_products": 2972,
+    "estimated_pair_combinations": 43247597,
+    "unique_product_pairs": 134349,
+    "directional_rules": 268698,
+    "qualified_rules": 6861,
+    "invalid_rules": 0,
+    "sql_expected_pairs": 134349,
+    "sql_pair_count_matches": true,
+    "sparse_matrix_storage_mb": 7.46,
+    "pair_calculation_seconds": 0.91,
+    "total_execution_seconds": 9.36,
+    "minimum_product_orders": 50,
+    "minimum_pair_orders": 50,
+    "minimum_support": 0.002,
+    "minimum_confidence": 0.3,
+    "lift_must_exceed": 1.0,
+    "validation_status": "PASSED"
+}

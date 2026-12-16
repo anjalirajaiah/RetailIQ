@@ -1,0 +1,23 @@
+{
+    "forecast_records": 200,
+    "products": 50,
+    "forecast_weeks": 4,
+    "total_forecast_units": 89062,
+    "inventory_records": 50,
+    "total_safety_stock": 29349,
+    "total_planning_stock": 118411,
+    "evaluated_models": 3,
+    "selected_model": "Moving Average",
+    "product_forecast_mismatches": 0,
+    "database_tables": [
+        "demand_forecasts",
+        "inventory_recommendations",
+        "forecast_model_metrics"
+    ],
+    "database_views": [
+        "vw_demand_forecasts",
+        "vw_weekly_forecast_summary",
+        "vw_inventory_recommendations"
+    ],
+    "validation_status": "PASSED"
+}

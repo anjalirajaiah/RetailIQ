@@ -1,0 +1,15 @@
+{
+    "dim_customer": 5879,
+    "dim_product": 4745,
+    "dim_country": 43,
+    "dim_date": 739,
+    "fact_sales": 1007913,
+    "fact_exceptions": 59458,
+    "gross_revenue": "20476260.43",
+    "total_orders": 40077,
+    "total_units": 11205148,
+    "identified_customers": 5878,
+    "unknown_customer_sales": 228488,
+    "execution_time_seconds": 130.55,
+    "validation_status": "Passed"
+}

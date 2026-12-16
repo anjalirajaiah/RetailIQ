@@ -1,0 +1,43 @@
+{
+    "forecast_granularity": "Weekly",
+    "products_forecasted": 50,
+    "complete_historical_weeks": 104,
+    "training_weeks": 96,
+    "validation_weeks": 8,
+    "forecast_horizon_weeks": 4,
+    "validation_method": "Two chronological four-week forecast blocks",
+    "first_complete_week": "2009-12-07",
+    "last_complete_week": "2011-11-28",
+    "forecast_start": "2011-12-05",
+    "forecast_end_week_start": "2011-12-26",
+    "selected_model": "Moving Average",
+    "model_metrics": [
+        {
+            "model": "Moving Average",
+            "mae": 255.5776,
+            "rmse": 475.1154,
+            "wape_pct": 60.7188
+        },
+        {
+            "model": "Random Forest",
+            "mae": 260.5716,
+            "rmse": 461.8441,
+            "wape_pct": 61.9053
+        },
+        {
+            "model": "Naive",
+            "mae": 354.01,
+            "rmse": 661.8757,
+            "wape_pct": 84.1039
+        }
+    ],
+    "forecast_records": 200,
+    "total_forecast_units": 89062,
+    "inventory_recommendations": 50,
+    "assumed_lead_time_weeks": 2,
+    "assumed_service_factor": 1.65,
+    "random_state": 42,
+    "execution_seconds": 10.9,
+    "validation_status": "PASSED",
+    "database_validation": "PASSED"
+}

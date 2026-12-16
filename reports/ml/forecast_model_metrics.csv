@@ -1,0 +1,4 @@
+model,mae,rmse,wape_pct
+Moving Average,255.5776,475.1154,60.7188
+Random Forest,260.5716,461.8441,61.9053
+Naive,354.01,661.8757,84.1039

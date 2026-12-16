@@ -1,0 +1,92 @@
+{% load static l10n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ page_title }} | RetailIQ</title>
+  <link rel="stylesheet" href="{% static 'retailiq/dashboard.css' %}">
+  <script src="{% static 'retailiq/dashboard.js' %}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside id="sidebar" class="sidebar">
+    <a class="brand" href="{% url 'retailiq:home' %}">
+      <span class="mark" aria-hidden="true">R</span>
+      <span>Retail<span class="brand-accent">IQ</span><small>Retail intelligence</small></span>
+    </a>
+    <nav aria-label="Dashboard pages">
+      <p class="nav-caption">BUSINESS INTELLIGENCE</p>
+      {% for key,title,group in pages %}{% if group == "Business intelligence" %}
+      <a href="{% url 'retailiq:page' key %}" {% if key == current_page %}aria-current="page" class="active"{% endif %}>{{ title }}</a>
+      {% endif %}{% endfor %}
+      <p class="nav-caption">DATA SCIENCE</p>
+      {% for key,title,group in pages %}{% if group == "Data science" %}
+      <a href="{% url 'retailiq:page' key %}" {% if key == current_page %}aria-current="page" class="active"{% endif %}>{{ title }}</a>
+      {% endif %}{% endfor %}
+    </nav>
+    <div class="sidebar-footer"><span class="dot"></span> Historical retail dataset<br><small>Dec 2009 – Dec 2011</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle dashboard navigation">☰</button>
+      <span>RetailIQ <span class="breadcrumb">/ {{ page_title }}</span></span>
+      <span class="source">UCI Online Retail II</span>
+    </header>
+    <main id="main">
+      <section class="page-heading">
+        <div><h1>{{ page_title }}</h1><p>{{ note }}</p></div>
+        {% if searchable %}
+        <form method="get" class="search"><label for="q">Search this page</label><div><input name="q" id="q" type="search" placeholder="Search…" value="{{ q }}" maxlength="120"><button type="submit">Search</button></div>{% if q %}<a href="{% url 'retailiq:page' current_page %}">Clear search</a>{% endif %}</form>
+        {% endif %}
+      </section>
+      {% if error %}
+      <div class="error" role="alert"><h2>Data unavailable</h2><p>{{ error }}</p><a href="{{ request.path }}">Retry</a></div>
+      {% else %}
+      <section class="kpis" aria-label="Key metrics">
+        {% for metric in cards %}
+        <article class="kpi"><span class="metric-label">{{ metric.label }}</span><strong>{{ metric.value }}</strong>{% if metric.detail %}<small>{{ metric.detail }}</small>{% endif %}</article>
+        {% endfor %}
+      </section>
+      <div class="charts">
+        {% for chart in charts %}
+        <section class="panel chart-panel">
+          <h2>{{ chart.title }}</h2>{% if chart.note %}<p class="note">{{ chart.note }}</p>{% endif %}
+          {% if chart.items %}
+          {% if chart.mode == 'line' %}
+          <div class="line-chart" aria-hidden="true"><canvas></canvas></div>
+          <details class="chart-values" open><summary>Data values</summary>
+          <div class="values-table">{% for item in chart.items %}<div data-label="{{ item.label }}" data-value="{{ item.value|unlocalize }}"><span>{{ item.label }}</span><strong>{{ item.display }}</strong></div>{% endfor %}</div></details>
+          {% else %}
+          <div class="bar-chart">
+            {% for item in chart.items %}
+            <div class="bar-item"><div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.display }}</strong></div><div class="track"><div class="bar-fill" style="width:{{ item.width|unlocalize }}%"></div></div></div>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% else %}<p class="note">No records to display.</p>{% endif %}
+        </section>
+        {% endfor %}
+      </div>
+      {% if heatmap %}
+      <section class="panel table-panel"><h2>Cohort retention heatmap</h2><p class="note">Rows show first purchase month. Unobserved months are blank.</p>
+        <div class="table-scroll"><table class="heatmap"><thead><tr><th scope="col">Cohort</th><th scope="col">Size</th>{% for i in heatmap_headers %}<th scope="col">M{{ i }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in heatmap %}<tr><th scope="row">{{ row.label }}</th><td>{{ row.size }}</td>{% for cell in row.cells %}<td style="background-color:rgba(13,148,136,{{ cell.alpha|unlocalize }})">{{ cell.label }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+      </section>
+      {% endif %}
+      {% for table in tables %}
+      <section class="panel table-panel">
+        <h2>{{ table.title }}</h2>{% if table.note %}<p class="note">{{ table.note }}</p>{% endif %}
+        <div class="table-scroll"><table><thead><tr>{% for heading in table.headers %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in table.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ table.headers|length }}">No matching records.</td></tr>{% endfor %}</tbody></table></div>
+      </section>
+      {% endfor %}
+      {% endif %}
+      <footer>RetailIQ · Python, PostgreSQL, Django &amp; machine learning <span>Historical portfolio project</span></footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>

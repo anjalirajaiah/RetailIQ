@@ -1,0 +1,32 @@
+{
+    "algorithm": "K-Means",
+    "features": [
+        "recency",
+        "frequency",
+        "monetary"
+    ],
+    "preprocessing": [
+        "Log1p transformation",
+        "StandardScaler"
+    ],
+    "total_customers": 5878,
+    "invalid_records": 0,
+    "classified_customers": 5878,
+    "selected_clusters": 2,
+    "silhouette_score": 0.438783,
+    "silhouette_sample_size": 3000,
+    "total_historical_revenue": 17374804.25,
+    "classified_revenue": 17374804.25,
+    "pca_explained_variance_pct": 95.1,
+    "random_state": 42,
+    "execution_seconds": 9.65,
+    "validation_status": "PASSED",
+    "segment_mapping": {
+        "0": "Low Engagement Customers",
+        "1": "High Value Engaged Customers"
+    },
+    "analysis_date": "2011-12-10",
+    "database_table": "customer_ml_segments",
+    "database_view": "vw_ml_cluster_profiles",
+    "database_validation": "PASSED"
+}

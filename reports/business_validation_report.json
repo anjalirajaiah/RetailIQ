@@ -1,0 +1,12 @@
+{
+    "total_sales_records": 1007913,
+    "merchandise_candidate_records": 1003357,
+    "non_merchandise_records": 4556,
+    "records_needing_review": 0,
+    "gross_revenue": 20476260.43,
+    "merchandise_candidate_revenue": 19643861.62,
+    "non_merchandise_revenue": 832398.81,
+    "revenue_needing_review": 0.0,
+    "merchandise_candidate_stock_codes": 4725,
+    "stock_codes_needing_review": 0
+}
